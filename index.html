@@ -28,33 +28,64 @@
         </div>
       </div>
       <div class="controls-bar">
-        <button id="btn-sound" class="icon-btn" title="Activar/Desactivar sonido" aria-label="Sonido">🔊</button>
+        <button id="btn-sound" class="icon-btn" title="Activar/Desactivar sonido" aria-label="Sonido activado" aria-pressed="true">🔊</button>
         <button id="btn-pause" class="action-btn">Pausar</button>
         <button id="btn-restart" class="action-btn primary">Reiniciar</button>
       </div>
     </header>
 
-    <section class="arena-wrapper">
-      <canvas id="game-canvas" width="840" height="600"></canvas>
+    <section class="settings-bar" aria-label="Ajustes de partida">
+      <label class="setting">
+        <span>Dificultad</span>
+        <select id="difficulty" class="select-control"></select>
+      </label>
+      <label class="setting">
+        <span>Modo</span>
+        <select id="mode" class="select-control"></select>
+      </label>
+      <span class="settings-note">Los cambios se aplican en la siguiente partida</span>
+    </section>
 
-      <div id="overlay" class="overlay visible">
-        <div class="overlay-card">
+    <section class="arena-wrapper">
+      <canvas id="game-canvas" width="840" height="600" role="img" aria-label="Tablero de juego"></canvas>
+
+      <div id="overlay" class="overlay visible" role="dialog" aria-labelledby="overlay-title">
+        <div class="overlay-card" aria-live="polite">
           <h2 id="overlay-title">Listo para cazar</h2>
           <p id="overlay-subtitle">Usa las <strong>teclas de dirección</strong> (↑ ↓ ← →) para deslizarte suavemente y comer las manzanas maduras.</p>
+          <ol id="leaderboard" class="leaderboard" hidden></ol>
           <div class="key-hints">
             <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Mover</span>
             <span><kbd>Espacio</kbd> Pausar</span>
           </div>
+          <p id="overlay-hint" class="overlay-hint" hidden></p>
           <button id="btn-start" class="start-btn">Comenzar Partida</button>
         </div>
       </div>
     </section>
 
+    <nav class="dpad" aria-label="Controles direccionales">
+      <span></span>
+      <button class="dpad-btn" data-dir="up" aria-label="Arriba">↑</button>
+      <span></span>
+      <button class="dpad-btn" data-dir="left" aria-label="Izquierda">←</button>
+      <span></span>
+      <button class="dpad-btn" data-dir="right" aria-label="Derecha">→</button>
+      <span></span>
+      <button class="dpad-btn" data-dir="down" aria-label="Abajo">↓</button>
+      <span></span>
+    </nav>
+
     <footer class="footer-note">
-      <span>Controles: Flechas del teclado • Espacio para pausar • R para reiniciar</span>
+      <span>Controles: Flechas • Espacio para pausar • R para reiniciar • En móvil: desliza sobre el tablero o usa los botones</span>
     </footer>
   </main>
 
-  <script src="game.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

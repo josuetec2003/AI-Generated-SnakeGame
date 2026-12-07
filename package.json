@@ -1,0 +1,7 @@
+{
+  "name": "snake-realista",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
