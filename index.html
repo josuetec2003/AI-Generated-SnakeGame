@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Realista — PrimerJuegoConIA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div class="brand">
+        <span class="badge">EDICIÓN ORGÁNICA</span>
+        <h1>SERPIENTE</h1>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">PUNTOS</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">RÉCORD</span>
+          <span id="high-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">VELOCIDAD</span>
+          <span id="speed-level" class="stat-value">1.0x</span>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <button id="btn-sound" class="icon-btn" title="Activar/Desactivar sonido" aria-label="Sonido">🔊</button>
+        <button id="btn-pause" class="action-btn">Pausar</button>
+        <button id="btn-restart" class="action-btn primary">Reiniciar</button>
+      </div>
+    </header>
+
+    <section class="arena-wrapper">
+      <canvas id="game-canvas" width="840" height="600"></canvas>
+
+      <div id="overlay" class="overlay visible">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Listo para cazar</h2>
+          <p id="overlay-subtitle">Usa las <strong>teclas de dirección</strong> (↑ ↓ ← →) para deslizarte suavemente y comer las manzanas maduras.</p>
+          <div class="key-hints">
+            <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Mover</span>
+            <span><kbd>Espacio</kbd> Pausar</span>
+          </div>
+          <button id="btn-start" class="start-btn">Comenzar Partida</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Controles: Flechas del teclado • Espacio para pausar • R para reiniciar</span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
